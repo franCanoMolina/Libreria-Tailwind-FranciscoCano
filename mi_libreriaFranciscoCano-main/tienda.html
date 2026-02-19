@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Online - LM manga</title>
+    <meta name="description" content="Compra tus mangas, figuras y artículos favoritos en línea.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-yellow': '#FDF3A7',
+                        'custom-blue': '#00BEF0',
+                        'custom-light-blue': '#A3F1FF',
+                        'custom-pale-blue': '#D4F4FF',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-roboto bg-custom-yellow text-black leading-relaxed">
+    <!-- ============================================
+         CABECERA - Header
+         Same as index.html
+         ============================================ -->
+    <header
+        class="main-header bg-custom-blue p-5 md:px-10 flex flex-col md:flex-row md:justify-between lg:justify-center lg:gap-4 items-center">
+        <!-- Logo Container -->
+        <div class="logo-container hidden md:block w-[50px] h-[50px] lg:w-[60px] lg:h-[60px]">
+            <img src="./img/image-removebg-preview.png" alt="Logo LM manga" class="w-full h-full object-contain">
+        </div>
+
+        <!-- Title -->
+        <h1 class="font-poppins font-bold text-2xl md:text-3xl lg:text-4xl">LM manga</h1>
+    </header>
+
+    <!-- ============================================
+         NAVEGACIÓN - Nav
+         Same as index.html
+         ============================================ -->
+    <nav class="main-nav bg-custom-yellow p-5 md:px-10 relative">
+        <div class="flex flex-col md:flex-col lg:flex-row lg:justify-between lg:items-center gap-5">
+
+            <!-- Mobile Hamburger Button -->
+            <button
+                class="hamburger-btn md:hidden text-3xl border-2 border-black rounded px-3 py-1 hover:bg-custom-blue hover:text-white transition w-fit self-start"
+                aria-label="Menú">☰</button>
+
+            <!-- Search Form -->
+            <form class="search-form flex items-center gap-2 w-full md:order-2 lg:order-1 lg:flex-1 lg:max-w-md"
+                action="#" method="get">
+                <input type="search" name="q" placeholder="buscar en lm manga"
+                    class="search-input flex-1 p-3 border-2 border-gray-300 rounded-full font-roboto focus:border-custom-blue outline-none"
+                    aria-label="Buscar productos">
+                <button type="submit" class="search-btn text-xl cursor-pointer bg-transparent border-none"
+                    aria-label="Buscar">🔍</button>
+            </form>
+
+            <!-- Navigation Links -->
+            <ul
+                class="nav-menu hidden md:flex md:order-1 md:justify-center md:w-full md:gap-10 lg:w-auto lg:order-2 lg:gap-12 list-none items-center [&.active]:flex [&.active]:flex-col [&.active]:gap-4 [&.active]:mt-4 [&.active]:w-full">
+                <li><a href="index.html"
+                        class="text-lg font-semibold font-poppins hover:text-custom-blue hover:underline">Inicio</a>
+                </li>
+                <li><a href="tienda.html"
+                        class="text-lg font-semibold font-poppins hover:text-custom-blue hover:underline">Tienda-online</a>
+                </li>
+                <li><a href="#registro"
+                        class="text-lg font-semibold font-poppins hover:text-custom-blue hover:underline">Registro</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         CONTENIDO PRINCIPAL - Layout 25% / 75%
+         Mobile: Stacked (Sidebar then Content, or Content then Sidebar? "Una debajo de otra")
+         Let's do Sidebar first (Filters) then Grid.
+         ============================================ -->
+    <div class="tienda-layout flex flex-col lg:flex-row gap-8 m-8 md:m-12">
+        <!-- BARRA LATERAL - Categorías y filtros (25% on desktop) -->
+        <aside class="categorias-sidebar w-full lg:w-1/4 shrink-0 bg-custom-pale-blue p-6 rounded-2xl h-fit">
+            <!-- Filtros de categorías -->
+            <section class="filtros-section mb-6">
+                <h2 class="bg-white/50 p-4 rounded-lg text-xl font-bold mb-5 font-poppins">FILTRAR EN:</h2>
+                <form class="filtros-form flex flex-col gap-4 p-4 bg-white/30 rounded-lg">
+                    <label
+                        class="filtro-item flex items-center gap-3 cursor-pointer text-base hover:text-custom-blue transition">
+                        <input type="checkbox" name="categoria" value="figuras"
+                            class="w-5 h-5 cursor-pointer accent-custom-blue">
+                        <span>Figuras</span>
+                    </label>
+                    <label
+                        class="filtro-item flex items-center gap-3 cursor-pointer text-base hover:text-custom-blue transition">
+                        <input type="checkbox" name="categoria" value="mangas"
+                            class="w-5 h-5 cursor-pointer accent-custom-blue">
+                        <span>Mangas</span>
+                    </label>
+                    <label
+                        class="filtro-item flex items-center gap-3 cursor-pointer text-base hover:text-custom-blue transition">
+                        <input type="checkbox" name="categoria" value="camisetas"
+                            class="w-5 h-5 cursor-pointer accent-custom-blue">
+                        <span>Camisetas</span>
+                    </label>
+                    <label
+                        class="filtro-item flex items-center gap-3 cursor-pointer text-base hover:text-custom-blue transition">
+                        <input type="checkbox" name="categoria" value="tazas"
+                            class="w-5 h-5 cursor-pointer accent-custom-blue">
+                        <span>Tazas</span>
+                    </label>
+                    <label
+                        class="filtro-item flex items-center gap-3 cursor-pointer text-base hover:text-custom-blue transition">
+                        <input type="checkbox" name="categoria" value="poster"
+                            class="w-5 h-5 cursor-pointer accent-custom-blue">
+                        <span>Poster</span>
+                    </label>
+                </form>
+            </section>
+
+            <!-- Información de horarios -->
+            <section class="info-box bg-custom-light-blue p-6 rounded-xl mb-6 shadow-sm">
+                <h3 class="font-poppins font-semibold text-lg mb-3">Horario y Recogidas</h3>
+                <p class="text-sm leading-relaxed mb-2 text-gray-800">Lunes a Viernes: 10:00-20:00</p>
+                <p class="text-sm leading-relaxed mb-2 text-gray-800">Sábado: 10:00-14:00</p>
+                <p class="text-sm leading-relaxed mb-2 text-gray-800">La recogida de productos en tienda es gratuita</p>
+            </section>
+
+            <!-- Información de eventos -->
+            <section class="info-box bg-custom-light-blue p-6 rounded-xl shadow-sm">
+                <h3 class="font-poppins font-semibold text-lg mb-3">Eventos</h3>
+                <p class="text-sm leading-relaxed mb-2 text-gray-800">El 12 de enero será el comienzo del evento anual
+                    de cartas de pokemon</p>
+                <p class="text-sm leading-relaxed mb-2 font-bold text-black border-t pt-2 mt-2 border-black/10">
+                    ¡PARTICIPACIÓN GRATUITA!</p>
+            </section>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL - Grid de productos (75% on desktop) -->
+        <main class="productos-main w-full lg:w-3/4">
+            <!-- Grid
+                 Mobile: 1 col
+                 Tablet: 2-3 cols -> Let's use 2 for md, maybe 3 for lg if space permits, but requirement says "4 columnas" for Desktop.
+                 Given 75% width, 4 columns is dense but requested.
+            -->
+            <div class="tienda-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Producto 1 -->
+                <article
+                    class="tienda-card bg-custom-light-blue p-6 rounded-2xl text-center border-[3px] border-custom-blue shadow-lg flex flex-col h-full hover:scale-[1.02] transition-transform duration-300">
+                    <h3 class="font-poppins font-bold text-xl mb-4 order-2">Katana</h3>
+                    <div
+                        class="tienda-imagen w-full h-[200px] bg-white rounded-xl mb-4 flex items-center justify-center order-1 overflow-hidden">
+                        <img src="./img/katana.jpeg" alt="Katana"
+                            class="w-full h-full object-cover transition hover:scale-110 duration-500">
+                    </div>
+                    <p class="tienda-descripcion text-sm leading-relaxed mb-4 text-gray-800 order-3 flex-grow">Réplica
+                        decorativa de katana japonesa tradicional</p>
+                    <p class="tienda-precio text-2xl font-bold mb-4 order-4">100€</p>
+                    <button
+                        class="btn-carrito bg-custom-yellow text-black border-2 border-black px-4 py-3 rounded-xl font-bold font-poppins order-5 hover:bg-[#f0e68c] hover:-translate-y-1 hover:shadow-md transition">Añadir
+                        al carrito</button>
+                </article>
+
+                <!-- Producto 2 -->
+                <article
+                    class="tienda-card bg-custom-light-blue p-6 rounded-2xl text-center border-[3px] border-custom-blue shadow-lg flex flex-col h-full hover:scale-[1.02] transition-transform duration-300">
+                    <h3 class="font-poppins font-bold text-xl mb-4 order-2">Figuras Naruto</h3>
+                    <div
+                        class="tienda-imagen w-full h-[200px] bg-white rounded-xl mb-4 flex items-center justify-center order-1 overflow-hidden">
+                        <img src="./img/figuras naruto.jpg" alt="Figuras Naruto"
+                            class="w-full h-full object-cover transition hover:scale-110 duration-500">
+                    </div>
+                    <p class="tienda-descripcion text-sm leading-relaxed mb-4 text-gray-800 order-3 flex-grow">Set de
+                        figuras coleccionables de Naruto Shippuden</p>
+                    <p class="tienda-precio text-2xl font-bold mb-4 order-4">20€</p>
+                    <button
+                        class="btn-carrito bg-custom-yellow text-black border-2 border-black px-4 py-3 rounded-xl font-bold font-poppins order-5 hover:bg-[#f0e68c] hover:-translate-y-1 hover:shadow-md transition">Añadir
+                        al carrito</button>
+                </article>
+
+                <!-- Producto 3 -->
+                <article
+                    class="tienda-card bg-custom-light-blue p-6 rounded-2xl text-center border-[3px] border-custom-blue shadow-lg flex flex-col h-full hover:scale-[1.02] transition-transform duration-300">
+                    <h3 class="font-poppins font-bold text-xl mb-4 order-2">Bola de dragon</h3>
+                    <div
+                        class="tienda-imagen w-full h-[200px] bg-white rounded-xl mb-4 flex items-center justify-center order-1 overflow-hidden">
+                        <img src="./img/bolas.jpg" alt="Bola de dragon"
+                            class="w-full h-full object-cover transition hover:scale-110 duration-500">
+                    </div>
+                    <p class="tienda-descripcion text-sm leading-relaxed mb-4 text-gray-800 order-3 flex-grow">Réplica
+                        de las esferas del dragón Dragon Ball Z</p>
+                    <p class="tienda-precio text-2xl font-bold mb-4 order-4">15€</p>
+                    <button
+                        class="btn-carrito bg-custom-yellow text-black border-2 border-black px-4 py-3 rounded-xl font-bold font-poppins order-5 hover:bg-[#f0e68c] hover:-translate-y-1 hover:shadow-md transition">Añadir
+                        al carrito</button>
+                </article>
+
+                <!-- Producto 4 -->
+                <article
+                    class="tienda-card bg-custom-light-blue p-6 rounded-2xl text-center border-[3px] border-custom-blue shadow-lg flex flex-col h-full hover:scale-[1.02] transition-transform duration-300">
+                    <h3 class="font-poppins font-bold text-xl mb-4 order-2">Disfraz vegeta</h3>
+                    <div
+                        class="tienda-imagen w-full h-[200px] bg-white rounded-xl mb-4 flex items-center justify-center order-1 overflow-hidden">
+                        <img src="./img/traje vegeta.jpg" alt="Disfraz vegeta"
+                            class="w-full h-full object-cover transition hover:scale-110 duration-500">
+                    </div>
+                    <p class="tienda-descripcion text-sm leading-relaxed mb-4 text-gray-800 order-3 flex-grow">Disfraz
+                        completo de Vegeta para cosplay</p>
+                    <p class="tienda-precio text-2xl font-bold mb-4 order-4">25€</p>
+                    <button
+                        class="btn-carrito bg-custom-yellow text-black border-2 border-black px-4 py-3 rounded-xl font-bold font-poppins order-5 hover:bg-[#f0e68c] hover:-translate-y-1 hover:shadow-md transition">Añadir
+                        al carrito</button>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================================
+         PIE DE PÁGINA - Footer
+         Same as index.html
+         ============================================ -->
+    <footer
+        class="main-footer bg-custom-yellow border-t-4 border-black p-5 md:px-12 mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center">
+        <!-- Columna 1: Redes sociales -->
+        <div class="footer-col footer-social flex justify-center md:justify-start gap-4">
+            <a href="#facebook" aria-label="Facebook"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">📘</a>
+            <a href="#linkedin" aria-label="LinkedIn"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">🔗</a>
+            <a href="#twitter" aria-label="Twitter"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">✖️</a>
+            <a href="#instagram" aria-label="Instagram"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">📷</a>
+        </div>
+
+        <!-- Columna 2: Marca -->
+        <div class="footer-col footer-brand flex justify-center">
+            <p class="font-semibold text-black">© LM MANGA</p>
+        </div>
+
+        <!-- Columna 3: Enlaces legales -->
+        <div class="footer-col footer-legal flex justify-center md:justify-end gap-6 text-xs text-black font-medium">
+            <a href="#politicas" class="hover:text-custom-blue hover:underline">POLÍTICAS DE DATOS</a>
+            <a href="#cookies" class="hover:text-custom-blue hover:underline">COOKIES</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript del menú hamburguesa -->
+    <script src="menu.js"></script>
+</body>
+
+</html>

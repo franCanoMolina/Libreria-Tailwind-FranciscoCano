@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LM manga - Librería de Manga y Anime</title>
+    <meta name="description" content="El lugar donde la pasión por el manga y el anime cobra vida.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-yellow': '#FDF3A7',
+                        'custom-blue': '#00BEF0',
+                        'custom-light-blue': '#A3F1FF',
+                        'custom-pale-blue': '#D4F4FF',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-roboto bg-custom-yellow text-black leading-relaxed">
+    <!-- ============================================
+         CABECERA - Header
+         Mobile: Logo oculto, solo texto. Centrado.
+         Tablet: Flex row, Logo izq, Texto der.
+         Desktop: Flex row, Centrado junto.
+         ============================================ -->
+    <header
+        class="main-header bg-custom-blue p-5 md:px-10 flex flex-col md:flex-row md:justify-between lg:justify-center lg:gap-4 items-center">
+        <!-- Logo Container (Hidden on Mobile, Block on Tablet+) -->
+        <div class="logo-container hidden md:block w-[50px] h-[50px] lg:w-[60px] lg:h-[60px]">
+            <img src="./img/image-removebg-preview.png" alt="Logo LM manga" class="w-full h-full object-contain">
+        </div>
+
+        <!-- Title -->
+        <h1 class="font-poppins font-bold text-2xl md:text-3xl lg:text-4xl">LM manga</h1>
+    </header>
+
+    <!-- ============================================
+         NAVEGACIÓN - Nav
+         Mobile: Hamburger.
+         Tablet: Menu horizontal, Search below.
+         Desktop: Full horizontal. Search left, Links right.
+         ============================================ -->
+    <nav class="main-nav bg-custom-yellow p-5 md:px-10 relative">
+        <div class="flex flex-col md:flex-col lg:flex-row lg:justify-between lg:items-center gap-5">
+
+            <!-- Mobile Hamburger Button -->
+            <button
+                class="hamburger-btn md:hidden text-3xl border-2 border-black rounded px-3 py-1 hover:bg-custom-blue hover:text-white transition w-fit self-start"
+                aria-label="Menú">☰</button>
+
+            <!-- Search Form -->
+            <!-- Tablet: Order 2 (Bottom) -->
+            <!-- Desktop: Order 1 (Left) -->
+            <form class="search-form flex items-center gap-2 w-full md:order-2 lg:order-1 lg:flex-1 lg:max-w-md"
+                action="#" method="get">
+                <input type="search" name="q" placeholder="buscar en lm manga"
+                    class="search-input flex-1 p-3 border-2 border-gray-300 rounded-full font-roboto focus:border-custom-blue outline-none"
+                    aria-label="Buscar productos">
+                <button type="submit" class="search-btn text-xl cursor-pointer bg-transparent border-none"
+                    aria-label="Buscar">🔍</button>
+            </form>
+
+            <!-- Navigation Links -->
+            <!-- Mobile: Hidden by default (toggled via JS to flex-col) -->
+            <!-- Tablet: Order 1 (Top), Horizontal centered -->
+            <!-- Desktop: Order 2 (Right), Horizontal -->
+            <ul
+                class="nav-menu hidden md:flex md:order-1 md:justify-center md:w-full md:gap-10 lg:w-auto lg:order-2 lg:gap-12 list-none items-center [&.active]:flex [&.active]:flex-col [&.active]:gap-4 [&.active]:mt-4 [&.active]:w-full">
+                <li><a href="index.html"
+                        class="text-lg font-semibold font-poppins hover:text-custom-blue hover:underline">Inicio</a>
+                </li>
+                <li><a href="tienda.html"
+                        class="text-lg font-semibold font-poppins hover:text-custom-blue hover:underline">Tienda-online</a>
+                </li>
+                <li><a href="#registro"
+                        class="text-lg font-semibold font-poppins hover:text-custom-blue hover:underline">Registro</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         CONTENIDO PRINCIPAL
+         ============================================ -->
+    <main>
+        <!-- SECCIÓN 1: Zona de Presentación (Hero) -->
+        <section
+            class="hero-section bg-custom-light-blue m-8 p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-8 shadow-lg">
+            <div class="hero-text flex-1">
+                <h2 class="font-poppins font-bold text-3xl md:text-4xl mb-5">Bienvenido a LM manga</h2>
+                <p class="text-sm md:text-base leading-relaxed text-gray-800">El lugar donde la pasión por el manga y el
+                    anime cobra vida. Aquí encontrarás desde los clásicos más
+                    queridos hasta las últimas novedades, junto con figuras, pósters y artículos exclusivos del mundo
+                    otaku. Sumérgete en un espacio pensado para fans, coleccionistas y soñadores como tú.</p>
+            </div>
+            <div class="hero-img shrink-0 w-[250px] h-[150px]">
+                <img src="./img/todito.webp" alt="Personajes de anime" class="w-full h-full object-cover rounded-xl">
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: Novedades -->
+        <section class="novedades-section m-10">
+            <h2 class="font-poppins font-bold text-3xl mb-6">Artículos con 50% de descuento</h2>
+
+            <!-- 
+                 Grid Container
+                 Mobile: 1 col
+                 Tablet: 2-3 cols (md:grid-cols-2)
+                 Desktop: 4 cols (lg:grid-cols-4)
+            -->
+            <div class="productos-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Producto 1 -->
+                <article
+                    class="producto-card bg-custom-light-blue p-6 rounded-xl text-center shadow-md flex flex-col hover:scale-105 transition-transform duration-300">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 order-2">Your name</h3>
+                    <div
+                        class="producto-imagen w-full h-[220px] bg-white rounded-lg mb-4 flex items-center justify-center order-1">
+                        <img src="./img/yourname.jpg" alt="Your name manga"
+                            class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="producto-descripcion text-sm leading-snug mb-3 text-gray-800 order-3 flex-grow">Una
+                        historia romántica e internacional que trasciende el tiempo, el espacio y los destinos.</p>
+                    <p class="producto-precio text-xl font-bold order-4">9,02 €</p>
+                </article>
+
+                <!-- Producto 2 -->
+                <article
+                    class="producto-card bg-custom-light-blue p-6 rounded-xl text-center shadow-md flex flex-col hover:scale-105 transition-transform duration-300">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 order-2">One Piece</h3>
+                    <div
+                        class="producto-imagen w-full h-[220px] bg-white rounded-lg mb-4 flex items-center justify-center relative order-1">
+                        <img src="./img/one.jpg" alt="One Piece manga" class="w-full h-full object-cover rounded-lg">
+                        <span
+                            class="imagen-badge absolute bottom-2 right-2 bg-[#0088cc] text-white px-3 py-1 rounded text-xs font-semibold">243
+                            x 151</span>
+                    </div>
+                    <p class="producto-descripcion text-sm leading-snug mb-3 text-gray-800 order-3 flex-grow">Las
+                        aventuras épicas de Luffy y su tripulación en busca del tesoro más grande.</p>
+                    <p class="producto-precio text-xl font-bold order-4">6,65 €</p>
+                </article>
+
+                <!-- Producto 3 -->
+                <article
+                    class="producto-card bg-custom-light-blue p-6 rounded-xl text-center shadow-md flex flex-col hover:scale-105 transition-transform duration-300">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 order-2">Takopi</h3>
+                    <div
+                        class="producto-imagen w-full h-[220px] bg-white rounded-lg mb-4 flex items-center justify-center order-1">
+                        <img src="./img/takopi.jpg" alt="Takopi manga" class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="producto-descripcion text-sm leading-snug mb-3 text-gray-800 order-3 flex-grow">Un alien
+                        llega felicidad a una niña solitaria, pero descubrirá el lado más oscuro del corazón humano.</p>
+                    <p class="producto-precio text-xl font-bold order-4">9,45 €</p>
+                </article>
+
+                <!-- Producto 4 -->
+                <article
+                    class="producto-card bg-custom-light-blue p-6 rounded-xl text-center shadow-md flex flex-col hover:scale-105 transition-transform duration-300">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 order-2">Assassination Classroom</h3>
+                    <div
+                        class="producto-imagen w-full h-[220px] bg-white rounded-lg mb-4 flex items-center justify-center order-1">
+                        <img src="./img/todo.jpg" alt="Assassination Classroom manga"
+                            class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="producto-descripcion text-sm leading-snug mb-3 text-gray-800 order-3 flex-grow">Una clase
+                        debe asesinar a su profesor alienígena antes de que destruya la Tierra.</p>
+                    <p class="producto-precio text-xl font-bold order-4">8,50 €</p>
+                </article>
+
+                <!-- Producto 5 -->
+                <article
+                    class="producto-card bg-custom-light-blue p-6 rounded-xl text-center shadow-md flex flex-col hover:scale-105 transition-transform duration-300">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 order-2">Dragon ball</h3>
+                    <div
+                        class="producto-imagen w-full h-[220px] bg-white rounded-lg mb-4 flex items-center justify-center order-1">
+                        <img src="./img/drgonball.jpg" alt="Dragon ball manga"
+                            class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="producto-descripcion text-sm leading-snug mb-3 text-gray-800 order-3 flex-grow">Una clase
+                        de parias debe matar a su excéntrico profesor antes de que destruya la Tierra.</p>
+                    <p class="producto-precio text-xl font-bold order-4">8,50 €</p>
+                </article>
+
+                <!-- Producto 6 -->
+                <article
+                    class="producto-card bg-custom-light-blue p-6 rounded-xl text-center shadow-md flex flex-col hover:scale-105 transition-transform duration-300">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 order-2">Ataque a los titanes</h3>
+                    <div
+                        class="producto-imagen w-full h-[220px] bg-white rounded-lg mb-4 flex items-center justify-center order-1">
+                        <img src="./img/ataque.webp" alt="Ataque a los titanes manga"
+                            class="w-full h-full object-cover rounded-lg">
+                    </div>
+                    <p class="producto-descripcion text-sm leading-snug mb-3 text-gray-800 order-3 flex-grow">Un alien
+                        intenta traer felicidad a una niña acosada, pero termina descubriendo el lado más oscuro del ser
+                        humano.</p>
+                    <p class="producto-precio text-xl font-bold order-4">9,45 €</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Buscador de Tiendas -->
+        <section class="tiendas-section m-10">
+            <h2 class="font-poppins font-bold text-3xl mb-6">Buscador de tiendas</h2>
+
+            <div class="tiendas-container flex flex-col md:flex-col lg:flex-row gap-8">
+                <!-- Columna izquierda: Buscador y listado -->
+                <div class="tiendas-columna-izq flex flex-col gap-6 w-full lg:w-[70%] lg:shrink-0">
+                    <!-- Formulario de búsqueda -->
+                    <form class="tienda-form flex gap-3 mb-6" action="#" method="get">
+                        <input type="search" name="tienda" placeholder="Buscar tienda..."
+                            class="tienda-input flex-1 p-3 border-2 border-gray-300 rounded-lg font-roboto focus:border-custom-blue outline-none">
+                        <button type="submit"
+                            class="tienda-btn bg-custom-yellow px-6 py-3 border-2 border-gray-300 rounded-lg font-semibold hover:bg-custom-blue hover:text-white hover:border-custom-blue transition">Buscar
+                            🔍</button>
+                    </form>
+
+                    <!-- Contenedor azul solo para las direcciones -->
+                    <div class="tiendas-lista-container bg-custom-light-blue p-6 rounded-xl">
+                        <div class="tiendas-lista flex flex-col gap-4">
+                            <div class="tienda-item bg-custom-pale-blue p-5 rounded-lg shadow-sm">
+                                <p class="text-sm text-gray-800">Plaza 2 de Mayo, Av. Nicolás de Piérola 181, Lima
+                                    15001, Perú</p>
+                            </div>
+                            <div class="tienda-item bg-custom-pale-blue p-5 rounded-lg shadow-sm">
+                                <p class="text-sm text-gray-800">Av. Nicolás de Piérola 235, Lima 15001, Perú</p>
+                            </div>
+                            <div class="tienda-item bg-custom-pale-blue p-5 rounded-lg shadow-sm">
+                                <p class="text-sm text-gray-800">Sánchez Pinillos 147, Lima 15082, Perú</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Mapa -->
+                <div
+                    class="tiendas-mapa w-full h-[350px] lg:h-auto lg:w-[30%] lg:shrink-0 bg-custom-light-blue p-4 rounded-xl shadow-sm self-stretch">
+                    <img src="./img/mapa_tiendas.png" alt="Mapa de tiendas"
+                        class="w-full h-full object-cover rounded-lg">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         PIE DE PÁGINA - Footer
+         Mobile: 1 col, centered.
+         Tablet/Desktop: 3 cols, grid.
+         ============================================ -->
+    <footer
+        class="main-footer bg-custom-yellow border-t-4 border-black p-5 md:px-12 mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center">
+        <!-- Columna 1: Redes sociales -->
+        <div class="footer-col footer-social flex justify-center md:justify-start gap-4">
+            <a href="#facebook" aria-label="Facebook"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">📘</a>
+            <a href="#linkedin" aria-label="LinkedIn"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">🔗</a>
+            <a href="#twitter" aria-label="Twitter"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">✖️</a>
+            <a href="#instagram" aria-label="Instagram"
+                class="w-9 h-9 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-custom-blue hover:scale-110 transition">📷</a>
+        </div>
+
+        <!-- Columna 2: Marca -->
+        <div class="footer-col footer-brand flex justify-center">
+            <p class="font-semibold text-black">© LM MANGA</p>
+        </div>
+
+        <!-- Columna 3: Enlaces legales -->
+        <div class="footer-col footer-legal flex justify-center md:justify-end gap-6 text-xs text-black font-medium">
+            <a href="#politicas" class="hover:text-custom-blue hover:underline">POLÍTICAS DE DATOS</a>
+            <a href="#cookies" class="hover:text-custom-blue hover:underline">COOKIES</a>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript del menú hamburguesa -->
+    <script src="menu.js"></script>
+</body>
+
+</html>
